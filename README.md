@@ -24,29 +24,7 @@ This repository contains the implementation of the Pandora's box Gittins index (
 
 The implementation of PBGI, EIPC, MSEI, and BMSEI can be found in `pandora_bayesopt/acquisition`. The Bayesian optimization process with these policies can be found in the class BayesianOptimizer in `pandora_bayesopt/bayesianoptimizer.py`.
  
-## Unknown-cost LogEIPC
-
-`LogExpectedImprovementWithCost` defaults to `inverse_cost=False` (LogEIPC-exp).
-With `unknown_cost=True` and `cost_exponent=1`, it evaluates
-`log(EI(x)) - log(E[c(x)])`. For a Gaussian posterior on log cost with mean
-`mu` and variance `var`, the log expected cost is `mu + var / 2`.
-This is the expected-cost formulation matching PBGI and the stopping-rule
-analysis in [Cost-aware Stopping for Bayesian Optimization, Section 3.2 and
-Appendix C.3.4](https://arxiv.org/abs/2507.12453).
-
-For the previous inverse-cost behavior (LogEIPC-inv), explicitly pass
-`inverse_cost=True`. This evaluates `log(EI(x)) + log(E[1/c(x)])` when
-`cost_exponent=1`. The option can also be passed through
-`BayesianOptimizer.iterate(..., inverse_cost=True)` or
-`BayesianOptimizer.run(..., inverse_cost=True)`.
-
-For a general `cost_exponent=alpha`, the exp and inv variants use
-`log(EI(x)) - log(E[c(x)^alpha])` and
-`log(EI(x)) + log(E[c(x)^(-alpha)])`, respectively.
-In particular, `E[c(x)^alpha]` differs from `E[c(x)]^alpha`.
-The stopping-rule correspondence above concerns `alpha=1`.
-Known-cost evaluation continues to use `log(EI(x)) - alpha * log(c(x))`.
-The non-log `ExpectedImprovementWithCost` retains its inverse-cost definition.
+PBGI and LogEIPC support both known and unknown evaluation costs.
 
 ## Contexts
 - **Experiments**
