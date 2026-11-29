@@ -24,6 +24,8 @@ This repository contains the implementation of the Pandora's box Gittins index (
 
 The implementation of PBGI, EIPC, MSEI, and BMSEI can be found in `pandora_bayesopt/acquisition`. The Bayesian optimization process with these policies can be found in the class BayesianOptimizer in `pandora_bayesopt/bayesianoptimizer.py`.
  
+PBGI and LogEIPC support both known and unknown evaluation costs.
+
 ## Contexts
 - **Experiments**
   - Bayesian regret (fixed-amplitude)
