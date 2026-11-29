@@ -32,7 +32,7 @@ With `unknown_cost=True` and `cost_exponent=1`, it evaluates
 `mu` and variance `var`, the log expected cost is `mu + var / 2`.
 This is the expected-cost formulation matching PBGI and the stopping-rule
 analysis in [Cost-aware Stopping for Bayesian Optimization, Section 3.2 and
-Appendix C.3.4](https://arxiv.org/html/2507.12453v6#A3.SS3.SSS4.Px1).
+Appendix C.3.4](https://arxiv.org/abs/2507.12453).
 
 For the previous inverse-cost behavior (LogEIPC-inv), explicitly pass
 `inverse_cost=True`. This evaluates `log(EI(x)) + log(E[1/c(x)])` when
