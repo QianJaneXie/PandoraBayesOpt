@@ -238,6 +238,8 @@ class BayesianOptimizer:
                 acqf_args['maximize'] = self.maximize
                 acqf_args['cost'] = self.cost
                 acqf_args['unknown_cost'] = self.unknown_cost
+                if acquisition_function_class == LogExpectedImprovementWithCost and 'inverse_cost' in acqf_kwargs:
+                    acqf_args['inverse_cost'] = acqf_kwargs['inverse_cost']
                 if acqf_kwargs.get('cost_cooling') == True:
                     cost_exponent = (self.budget - self.cumulative_cost) / self.budget
                     cost_exponent = max(cost_exponent, 0)  # Ensure cost_exponent is non-negative
